@@ -1,0 +1,5 @@
+data/study.db*
+data/.admin_key
+__pycache__/
+venv/
+.DS_Store

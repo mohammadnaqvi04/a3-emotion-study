@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% macro likert(name, low, high) %}
+<div class="likert"><span class="end">{{ low }}</span>
+{% for i in range(1, 8) %}<label>{{ i }}<input type="radio" name="{{ name }}" value="{{ i }}" required></label>{% endfor %}
+<span class="end">{{ high }}</span></div>
+{% endmacro %}
+{% block body %}
+<h1>Almost done</h1>
+<p class="sub">A few quick questions about this session.</p>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="post">
+<p><b>How mentally demanding was the task?</b></p>
+{{ likert('q_mental_effort', 'Very low', 'Very high') }}
+<p><b>How confident are you that your answers were correct?</b></p>
+{{ likert('q_confidence', 'Not at all', 'Extremely') }}
+{% if is_ai %}
+<p><b>How helpful was the AI suggestion?</b></p>
+{{ likert('q_ai_helpful', 'Not helpful', 'Very helpful') }}
+<p><b>How much did you rely on the AI suggestion when choosing your answers?</b></p>
+{{ likert('q_ai_reliance', 'Not at all', 'Almost entirely') }}
+{% endif %}
+<p><b>Any comments?</b> <span class="muted">(optional)</span><br>
+<textarea name="comment" rows="3" maxlength="2000"></textarea></p>
+<button type="submit">Submit</button>
+</form>
+{% endblock %}

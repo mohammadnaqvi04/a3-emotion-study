@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Item {{ pos + 1 }} of {{ n_items }}</h1>
+<div class="progress"><div style="width: {{ (pos / n_items) * 100 }}%"></div></div>
+<p class="sub">Which emotion does this Reddit comment express?</p>
+<div class="card {{ 'check' if is_check }}">{% if not is_check %}&ldquo;{{ text }}&rdquo;{% else %}{{ text }}{% endif %}</div>
+
+{% if show_ai %}
+  {% if pred %}
+  <div class="ai"><h2>AI suggestion</h2>
+    <div class="sugg">{{ pred.label|capitalize }} <span class="conf">({{ "%.0f"|format(pred.conf*100) }}% confident)</span></div>
+    <div style="margin-top:10px">
+    {% for lab, p in pred.dist %}
+      <div class="row {{ 'top' if loop.first }}"><span>{{ lab|capitalize }}</span><div class="bar"><div class="fill" style="width:{{ p*100 }}%"></div></div><span class="pct">{{ "%.0f"|format(p*100) }}%</span></div>
+    {% endfor %}</div>
+  </div>
+  {% else %}
+  <p class="muted">No AI suggestion for this item.</p>
+  {% endif %}
+{% endif %}
+
+<form method="post" id="f">
+  <p style="margin:14px 0 2px;font-weight:600">Your answer</p>
+  <div class="opts">
+  {% for lab in labels %}
+    <label><input type="radio" name="emotion" value="{{ lab }}" required> {{ lab|capitalize }} <small>({{ defs[lab] }})</small></label>
+  {% endfor %}
+  </div>
+  <input type="hidden" name="rt_ms" id="rt" value="0">
+  <button type="submit" id="next" disabled>{{ 'Next' if pos + 1 < n_items else 'Finish' }}</button>
+  <span class="muted" style="margin-left:10px">Tip: number keys 1 to 7 pick an option.</span>
+</form>
+<script>
+const t0 = performance.now(), form = document.getElementById('f'), next = document.getElementById('next');
+const radios = form.querySelectorAll('input[type=radio]');
+radios.forEach(r => r.addEventListener('change', () => next.disabled = false));
+document.addEventListener('keydown', e => {
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= radios.length) { radios[n - 1].checked = true; next.disabled = false; }
+});
+form.addEventListener('submit', () => {
+  document.getElementById('rt').value = Math.round(performance.now() - t0);
+  next.disabled = true;
+});
+</script>
+{% endblock %}

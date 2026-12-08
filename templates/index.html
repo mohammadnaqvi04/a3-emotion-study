@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Emotion Labeling Study</h1>
+<p class="sub">CSE 594 Assignment 3. Pick the link your instructions gave you. Each version takes about 5 to 7 minutes ({{ n_items }} short items).</p>
+{% for key, name in conditions.items() %}
+<p><a class="btn" href="{{ url_for('start_page', condition=key) }}">{{ name }}</a></p>
+{% endfor %}
+{% endblock %}

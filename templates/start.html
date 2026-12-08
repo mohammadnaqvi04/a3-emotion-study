@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Emotion Labeling Study{% endblock %}
+{% block body %}
+<h1>Emotion Labeling Study {% if condition == 'ai' %}<span class="muted">(with AI suggestions)</span>{% endif %}</h1>
+<p class="sub">CSE 594 Assignment 3. This takes about 5 to 7 minutes and has {{ n_items }} short items.</p>
+
+<h2>What you will do</h2>
+<p>You will read short Reddit comments one at a time and pick the emotion the writer is expressing. Choose the single best option.
+Use the definitions below, because some options cover several related feelings. A few items are simple checks that you are reading
+carefully, so please read each item fully.</p>
+{% if condition == 'ai' %}
+<p><b>AI suggestion.</b> Under each comment you will see an AI model's suggested emotion, how confident it is, and its estimated
+probability for every emotion. The model is often right but not always, so use it as help and make your own decision.</p>
+{% else %}
+<p>You will answer on your own, with no AI help.</p>
+{% endif %}
+
+<h2>The seven options</h2>
+<table class="defs">{% for lab in labels %}<tr><td>{{ lab|capitalize }}</td><td>{{ defs[lab] }}</td></tr>{% endfor %}</table>
+
+<h2>Before you start</h2>
+<p class="muted">Your answers and timing are recorded for a class project. Your name is used only to match your sessions and will not appear in the report.</p>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('start', condition=condition) }}">
+<p><label>Your name<br><input type="text" name="name" required maxlength="80" autocomplete="name"></label></p>
+<p><label>Your uniqname<br><input type="text" name="uniqname" required maxlength="40" autocomplete="username"></label></p>
+<button type="submit">Start</button>
+</form>
+{% endblock %}

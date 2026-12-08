@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: a3-emotion-study
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn -w 1 --threads 8 -b 0.0.0.0:$PORT app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: DB_PATH
+        value: /tmp/study.db
+      - key: ADMIN_KEY
+        generateValue: true

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Session ended</h1>
+<p class="sub">Some of the check items were answered differently than they asked, so this session could not be counted.</p>
+<p>You are welcome to start again and read each item carefully.</p>
+<a class="btn" href="{{ url_for('start_page', condition=condition) }}">Start over</a>
+{% endblock %}

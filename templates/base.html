@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Emotion Labeling Study{% endblock %}</title>
+<style>
+*{box-sizing:border-box} body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f5f6fa;color:#1d1d1f;margin:0}
+.container{max-width:700px;margin:28px auto;background:#fff;border-radius:12px;padding:28px 36px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:1.4rem;margin:0 0 6px} h2{font-size:1.05rem;margin:22px 0 6px} .sub{color:#555;margin:0 0 18px;font-size:.93rem}
+p,li{line-height:1.5} .muted{color:#666;font-size:.86rem}
+.card{background:#f0f4ff;border-left:4px solid #2563eb;border-radius:8px;padding:14px 18px;font-size:1.1rem;line-height:1.5;margin-bottom:16px}
+.card.check{background:#fff7e6;border-left-color:#d97706}
+.ai{border:1px solid #d7dcea;border-radius:10px;padding:14px 18px;margin:14px 0}
+.ai h2{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:0 0 8px}
+.sugg{font-size:1.25rem;font-weight:650} .conf{color:#2563eb;font-weight:600}
+.row{display:grid;grid-template-columns:78px 1fr 46px;gap:8px;align-items:center;font-size:.86rem;margin:4px 0}
+.bar{background:#eef0f5;border-radius:4px;height:10px;overflow:hidden} .fill{background:#2563eb;height:100%;border-radius:4px}
+.row.top{font-weight:650} .pct{text-align:right;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr;gap:4px;margin:8px 0 4px}
+.opts label{display:block;padding:8px 10px;border:1px solid #e3e6ee;border-radius:8px;cursor:pointer;font-size:.95rem}
+.opts label:hover{background:#f6f8ff} .opts input{margin-right:8px} .opts small{color:#666}
+.opts label:has(input:checked){border-color:#2563eb;background:#eef3ff}
+input[type=text],textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid #ccd}
+button,.btn{background:#2563eb;color:#fff;border:0;padding:11px 22px;font-size:.97rem;border-radius:8px;margin-top:14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{background:#9db4ea;cursor:not-allowed}
+.progress{background:#eef0f5;border-radius:4px;height:6px;margin:0 0 18px;overflow:hidden} .progress div{background:#2563eb;height:100%}
+table.defs{border-collapse:collapse;width:100%;font-size:.9rem} table.defs td{padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top} table.defs td:first-child{font-weight:600;width:90px}
+.likert{display:flex;gap:6px;align-items:center;margin:6px 0 16px;flex-wrap:wrap}
+.likert label{display:flex;flex-direction:column;align-items:center;font-size:.85rem;padding:6px 10px;border:1px solid #e3e6ee;border-radius:8px;cursor:pointer;min-width:44px}
+.likert label:has(input:checked){border-color:#2563eb;background:#eef3ff} .likert span.end{color:#666;font-size:.8rem;max-width:90px}
+.err{color:#b42318;font-weight:600;margin:10px 0}
+</style></head><body><div class="container">{% block body %}{% endblock %}</div></body></html>
